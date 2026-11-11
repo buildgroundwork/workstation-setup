@@ -80,6 +80,8 @@ ln -sf $DIR/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -sfn $DIR/claude/skills ~/.claude/skills
 # Personal hooks (e.g. the sed/cat/head/tail-viewer block), same pattern as skills.
 ln -sfn $DIR/claude/hooks ~/.claude/hooks
+# Personal agents (e.g. project-map-writer), same pattern as skills.
+ln -sfn $DIR/claude/agents ~/.claude/agents
 # settings.json is shared config. Settings for one machine (secret-bearing env,
 # local autoMode entries) go in the untracked settings.local.json beside it, which
 # the tmuxinator claude windows load with --settings. Claude Code exits when a
