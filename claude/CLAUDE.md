@@ -16,6 +16,16 @@ The Git section only applies in a git repository. Ruby, RSpec, and Sorbet conven
 - **Verify an AI agent's actual registered tool surface** (in running code) before claiming what it can or cannot do. Don't infer capability from adjacent scaffolding.
 - **Verify mechanism claims against source before encoding them in a skill or doc.** A bug report's diagnosis of *what to fix* is usually right; its explanation of *why* often isn't. Confirm the mechanism against the gem, validator, parser, or API docs before writing it into anything read as ground truth, and state the fix from the verified mechanism, not the report's paraphrase.
 
+## Design
+
+These hold in every language and project, at the same weight as command-query separation.
+
+- **Separate commands from queries** (CQS): a command changes state and returns nothing, and a query returns a value and changes nothing.
+- **Follow SOLID:** a class has one reason to change, you extend by adding code rather than editing working code, any implementation of an interface can stand in for another, interfaces are small and shaped for their callers, and code depends on abstractions while the entry point chooses the concrete classes.
+- **Design to interfaces, identify what changes and encapsulate it, and prefer object composition over inheritance** (Design Patterns, Gamma et al.).
+- **In application code, put external dependencies behind an interface with pluggable backends** (network requests first, then processes, files, and the clock), in the shape of Rails' ActiveJob and ActiveStorage. One backend is real and one is for tests; the test backend answers listed calls with canned results or errors and fails on any call it wasn't told to expect.
+- **Layer capabilities, with clear boundaries.** A lower layer doesn't know about its consumers; dependencies point one way, down. A higher-order capability built on a lower layer's data (grouping, rollups, resolution against outside reference data, scoring) lives in the layer that consumes that data, never folded back into it. The lower layer records facts as observed and stays independent and reusable, the way networking stacks and hardware abstractions are built. When a proposal pushes a consumer's concept down a layer, the reviewer says so.
+
 ## Drafting & documents
 
 - **Clipboard:** copy with a direct heredoc into `pbcopy` (`pbcopy <<'EOF' … EOF`), never `cat <<'EOF' | pbcopy`; the pipe adds a process. Quote the delimiter so `$` and backticks aren't expanded. The same goes for any stdin-reading tool (`gh pr comment --body-file -`, `jq`).
@@ -108,7 +118,7 @@ Default to the Rails naming conventions (Adam considers them a good default in a
 
 Memory files are keyed per-project (`~/.claude/projects/<cwd>/memory/`), so a fact saved in one repo is invisible in others. Before saving a memory, classify its scope by asking: **would a session in a *different* repo benefit from this?**
 
-- **Yes → it's global.** Don't bury it in project memory where it'll be re-learned repo by repo. Propose adding it to this file (`~/.claude/CLAUDE.md`) instead — surface the proposed wording and let me apply it, since this file is hand-curated and version-controlled. Global = working style, tool/CLI facts, cross-project habits, communication preferences.
+- **Yes → it's global.** Don't bury it in project memory where it'll be re-learned repo by repo. Propose adding it to this file (`~/.claude/CLAUDE.md`) instead: send the proposed wording to the workstation session (`isend workstation`), which maintains this file and applies it once I've approved, since this file is hand-curated and version-controlled. Global = working style, tool/CLI facts, cross-project habits, communication preferences.
 - **No → it's project-specific.** Save it as per-project memory as usual. Project = this repo's state, phase/status, local quirks, who-owns-what here.
 
 When unsure, ask which scope I want rather than defaulting to project memory.
