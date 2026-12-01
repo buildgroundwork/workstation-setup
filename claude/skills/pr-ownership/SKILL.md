@@ -145,7 +145,12 @@ not acceptable" is the rule, stated by the human and binding.
 1. The SHA reviewed by the project's automated PR review (e.g. `/code-review` on the
    PR, or whatever review bot the repo uses) equals the current head.
 2. A **local review** (e.g. `/code-review` run against the working tree at the PR's
-   current head) has been run and its findings driven to zero. This is specifically
+   current head) has been run and its findings driven to zero, each fixed or rejected
+   with a reason (no unresolved findings). It runs BEFORE the push, on the head about
+   to be pushed, so run it after the last fixup fold and rebase. Order: local review
+   to zero, fold and rebase, push, then the CI review runs on that same head. Any
+   later head change (a fix for a CI finding, a rebase) reruns the local review
+   before the next push. This is specifically
    the LOCAL review, NOT any CI review check-run. The
    CI check-run is a separate thing that gates only if the ruleset requires it (see
    condition 3) and commonly returns a `requires_human_approval` routing object that
