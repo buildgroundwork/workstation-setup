@@ -1,6 +1,6 @@
 ---
 name: istatus
-description: Maintain this session's live status (open decisions Adam needs to make, plus a one-line summary of current work) so a sidebar pane next to this session shows it without Adam having to ask "what do you need me for?" or scroll back through the transcript. This is standing behavior, not something Adam invokes by name — apply it any time this session raises a question/decision for Adam, learns the answer to one it raised, or materially changes what it's working on. Supersedes iflag as the flagging mechanism (iflag now aliases to istatus decide under the hood).
+description: Maintain this session's live status (open decisions Adam needs to make, plus a one-line summary of current work) so a sidebar pane next to this session shows it without Adam having to ask "what do you need me for?" or scroll back through the transcript. This is standing behavior, not something Adam invokes by name — apply it any time this session needs a human to act (a decision, an approval, or a blocking prompt; a session under an anchor sends these to the anchor instead), learns the answer to one it raised, or materially changes what it's working on. Supersedes iflag as the flagging mechanism (iflag now aliases to istatus decide under the hood).
 ---
 
 # istatus — live per-session status for the sidebar
