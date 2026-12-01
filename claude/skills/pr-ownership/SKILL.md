@@ -152,7 +152,8 @@ not acceptable" is the rule, stated by the human and binding.
    so every finding is a thread and each rejection's reason is a reply on it. Order:
    open the draft, review to zero (each fix round is folded and pushed to the draft,
    then reviewed again), mark ready, then the CI review runs on that same head. A
-   finding that returns after a rejection is answered by its earlier reply. A later
+   finding that returns after a rejection is answered by its earlier reply, unless it
+   comes back at a higher severity, which gets a fresh look. A later
    head change (a fix for a CI finding, a rebase) returns the PR to draft
    (`gh pr ready --undo`) and reruns the local review before it is marked ready
    again. This is specifically
