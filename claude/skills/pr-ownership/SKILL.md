@@ -143,14 +143,19 @@ the head (re-run the review / a manual CI build) and waits for the head-bound ve
 not acceptable" is the rule, stated by the human and binding.
 
 1. The SHA reviewed by the project's automated PR review (e.g. `/code-review` on the
-   PR, or whatever review bot the repo uses) equals the current head.
+   PR, or whatever review bot the repo uses) equals the current head. The managed
+   review may skip drafts, so after marking the PR ready the owner may need to request
+   it with an exact `@claude review` comment.
 2. A **local review** (e.g. `/code-review` run against the working tree at the PR's
    current head) has been run and its findings driven to zero, each fixed or rejected
-   with a reason (no unresolved findings). It runs BEFORE the push, on the head about
-   to be pushed, so run it after the last fixup fold and rebase. Order: local review
-   to zero, fold and rebase, push, then the CI review runs on that same head. Any
-   later head change (a fix for a CI finding, a rebase) reruns the local review
-   before the next push. This is specifically
+   with a reason (no unresolved findings). It runs on the draft PR with `--comment`,
+   so every finding is a thread and each rejection's reason is a reply on it. Order:
+   open the draft, review to zero (each fix round is folded and pushed to the draft,
+   then reviewed again), mark ready, then the CI review runs on that same head. A
+   finding that returns after a rejection is answered by its earlier reply. A later
+   head change (a fix for a CI finding, a rebase) returns the PR to draft
+   (`gh pr ready --undo`) and reruns the local review before it is marked ready
+   again. This is specifically
    the LOCAL review, NOT any CI review check-run. The
    CI check-run is a separate thing that gates only if the ruleset requires it (see
    condition 3) and commonly returns a `requires_human_approval` routing object that
