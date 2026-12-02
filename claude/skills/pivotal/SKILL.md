@@ -181,6 +181,10 @@ it down.
 - Refactoring means FOWLER-SENSE behavior-preserving change with tests green
   throughout (Extract Method/Variable/Class, Inline, Rename, Move, Replace Temp with
   Query, etc.). NOT rewrites, NOT new behavior, NOT "while we're here" scope.
+- The navigator owns the use-case analysis: before RED it hands the driver the full
+  list of scenarios, and when a review later finds a case, it traces the finding to
+  the condition the analysis missed. The driver owns factoring: in REFACTOR it factors
+  until the code reads without explanatory comments.
 - **Searching for explicit-subject misuse means searching for identifier
   EVALUATION, not the literal token "subject."** (Project convention: implied
   subject only, never invoked explicitly just to force evaluation.) A `describe`
