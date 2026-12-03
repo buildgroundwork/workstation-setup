@@ -591,7 +591,7 @@ identity.
    model changes:
    ```
    cd <absolute path of the pair's worktree>
-   claude --bg <resume> --name <repo>-pair-N-<role> --model <model> --autocompact 200k --settings '{"env":{"INTER_SESSION_NAME":"<repo>-pair-N-<role>","INTER_SESSION_PPID_OVERRIDE":"<9PPPNM>"}}' "<prompt>"
+   claude --bg <resume> --name <repo>-pair-N-<role> --model <model> --autocompact 200k --settings '{"env":{"INTER_SESSION_NAME":"<repo>-pair-N-<role>","INTER_SESSION_PPID_OVERRIDE":"<9PPPNM>","CLAUDE_CODE_TOTAL_TOKENS_REMINDER":"off"}}' "<prompt>"
    ```
    `<role>` is `navigator` or `driver`. `<resume>` is `--resume <uuid>` when the
    registry has an id for the role and is left out otherwise; resuming with `--bg`
