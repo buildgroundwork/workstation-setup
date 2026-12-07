@@ -448,6 +448,15 @@ pair's window and its worktree are cleaned up in the same step. Same guardrail a
 windows: never remove a worktree that might hold uncommitted work without asking the
 operator first.
 
+**Cleanup is the pair's job.** Before a pair sends its done message, it deletes
+its own merged or superseded branches (`git branch -d` only, never `-D`, with each
+tip recorded first), runs `git status --ignored` in its worktree, and says in the
+done message which branches it deleted and whether the worktree is clean. A pair
+can't remove the worktree it runs in, so the anchor runs `git worktree remove`
+right after `claude stop`, from the pair's report, and asks the operator only if
+the worktree holds uncommitted work. No later sweep exists, so anything a pair
+leaves behind stays until someone removes it by hand.
+
 ## Bootstrap
 
 Run from the anchor's own pane.
