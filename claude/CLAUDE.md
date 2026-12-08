@@ -103,7 +103,7 @@ Default to the Rails naming conventions (Adam considers them a good default in a
 
 ## APIs
 
-- **No version strings in URLs** (`/v1/calls` is wrong; `/calls` is right). In REST a URL identifies a resource, and the resource doesn't change from one API version to the next; only its representation does. So the identifier mustn't change either. This is Roy Fielding's position, stated repeatedly, not a style choice. When an API needs versioning, version the representation in HTTP: content negotiation (a versioned media type in `Accept` and `Content-Type`) or a request header. Common practice gets REST wrong more often than right, so check REST claims against Fielding's dissertation and blog posts and the HTTP standard (RFC 9110), not against popular API guides.
+- **No version strings in URLs** (`/v1/calls` is wrong; `/calls` is right). In REST a URL identifies a resource, and the resource doesn't change from one API version to the next; only its representation does. So the identifier mustn't change either. This is Roy Fielding's position, stated repeatedly, not a style choice. When an API needs versioning, version the representation in HTTP: content negotiation (a versioned media type in `Accept` and `Content-Type`) or a request header. Common practice gets REST wrong more often than right, so check REST claims against Fielding's dissertation and blog posts and the HTTP standard (RFC 9110), not against popular API guides. In client work, the client's conventions win: for example, where a client's API or gateway already versions in its URLs, follow it, and don't argue the point in its documents or repos. This rule is the default for APIs we design and own.
 
 ## Claude Code harness
 
