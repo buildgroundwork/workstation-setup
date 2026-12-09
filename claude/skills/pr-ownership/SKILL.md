@@ -31,7 +31,7 @@ merge: opening it, running the project's automated PR review, and addressing ALL
 feedback — the automated reviewers' and the human reviewers'. No handoff mid-PR. One pair per PR,
 always.
 
-**Every PR targets `main`.** Never another pair's branch. PRs should be minimal.
+**Every PR targets `main`.** Never another pair's branch. Keep each PR small and defer what can wait to a later PR, as the global PR rule says; the same-pair exception below keeps deferral cheap, because the pair can keep building while the first PR is in review.
 
 **The same-pair exception.** Because review latency is long, a pair with an open PR
 MAY build its next unit of work on that PR's own commits, to stay productive instead
