@@ -600,12 +600,16 @@ identity.
    model changes:
    ```
    cd <absolute path of the pair's worktree>
-   claude --bg <resume> --name <repo>-pair-N-<role> --model <model> --autocompact 200k --settings '{"env":{"INTER_SESSION_NAME":"<repo>-pair-N-<role>","INTER_SESSION_PPID_OVERRIDE":"<9PPPNM>","CLAUDE_CODE_TOTAL_TOKENS_REMINDER":"off"}}' "<prompt>"
+   claude --bg <resume> --name <repo>-pair-N-<role> --model <model> --autocompact 200k --strict-mcp-config --settings '{"env":{"INTER_SESSION_NAME":"<repo>-pair-N-<role>","INTER_SESSION_PPID_OVERRIDE":"<9PPPNM>","CLAUDE_CODE_TOTAL_TOKENS_REMINDER":"off"}}' "<prompt>"
    ```
    `<role>` is `navigator` or `driver`. `<resume>` is `--resume <uuid>` when the
    registry has an id for the role and is left out otherwise; resuming with `--bg`
    keeps the original session id (verified). `<model>` comes from the assignment's
    tier (see Model tiers). `--name` matches the bus name for the display label.
+   `--strict-mcp-config` keeps a seat from loading every configured MCP server and
+   connector. Their tool lists and instructions add about 30k tokens to what every
+   wake rereads, and two kata runs cost 27% less without them. A pair that needs an
+   MCP server passes it with `--mcp-config <file>`.
 
    Verify each role after launch, because `ilist` alone is not proof (it showed stale
    and colliding entries that `isend` could not reach): the file
