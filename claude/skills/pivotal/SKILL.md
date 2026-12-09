@@ -606,10 +606,11 @@ identity.
    registry has an id for the role and is left out otherwise; resuming with `--bg`
    keeps the original session id (verified). `<model>` comes from the assignment's
    tier (see Model tiers). `--name` matches the bus name for the display label.
-   `--strict-mcp-config` keeps a seat from loading every configured MCP server and
-   connector. Their tool lists and instructions add about 30k tokens to what every
-   wake rereads, and two kata runs cost 27% less without them. A pair that needs an
-   MCP server passes it with `--mcp-config <file>`.
+   `--strict-mcp-config` keeps a seat from loading any MCP server or connector.
+   Their tool lists and instructions add about 30k tokens to what every wake
+   rereads, and two kata runs cost 27% less without them. Pairs work without MCP.
+   The anchor keeps its connectors and relays any Notion or Slack content a pair
+   needs, in the assignment or a bus message.
 
    Verify each role after launch, because `ilist` alone is not proof (it showed stale
    and colliding entries that `isend` could not reach): the file
