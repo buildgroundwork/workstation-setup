@@ -538,8 +538,10 @@ identity.
    ```
    The anchor can't mint these ahead of time. `claude --bg` assigns the session id
    itself for a new session and ignores `--session-id` (verified: it warns and mints
-   its own); a resumed session keeps its existing id (verified), so a resume never
-   changes the registry entry. So a role with no registry entry launches without
+   its own); a resume with unchanged flags keeps its existing id (verified). A resume
+   that changes a flag starts a copy under a new id that carries the conversation, so
+   the anchor writes the new id to the registry and stops the old session. So a role
+   with no registry entry launches without
    `--resume`; right after the launch the
    anchor reads the id from `claude agents --json` (the entry whose `name` is the
    role's name; its `sessionId`) and writes it to the registry. Every later launch of
@@ -604,13 +606,19 @@ identity.
    ```
    `<role>` is `navigator` or `driver`. `<resume>` is `--resume <uuid>` when the
    registry has an id for the role and is left out otherwise; resuming with `--bg`
-   keeps the original session id (verified). `<model>` comes from the assignment's
+   and unchanged flags keeps the original session id (verified), and changing a flag
+   starts a copy under a new id (see Session IDs). `<model>` comes from the assignment's
    tier (see Model tiers). `--name` matches the bus name for the display label.
    `--strict-mcp-config` keeps a seat from loading any MCP server or connector.
    Their tool lists and instructions add about 30k tokens to what every wake
    rereads, and two kata runs cost 27% less without them. Pairs work without MCP.
    The anchor keeps its connectors and relays any Notion or Slack content a pair
    needs, in the assignment or a bus message.
+
+   To relaunch a running role, stop the old session first, then kill any bus
+   listener still holding the role's name (a stopped session has left one running,
+   with PPID 1), or the new seat can't register. Write the new id to the registry
+   after the launch.
 
    Verify each role after launch, because `ilist` alone is not proof (it showed stale
    and colliding entries that `isend` could not reach): the file
