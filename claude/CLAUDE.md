@@ -84,6 +84,7 @@ These hold in every language and project, at the same weight as command-query se
 - **Omit narration** — no slice numbers, refactor play-by-play, or process checklists in the body. State only what the diff can't convey.
 - **Each commit is minimal, cohesive, and complete, and includes tests for what it changes.** One logical change, nothing half-done, independently green. Behavior changes come with the test that pins them down; a pure rename or a documentation fix can go without one.
 - **A commit updates the docs it makes stale.** When a commit changes something a README or CLAUDE.md describes (a command, flag, path, default, port, setup step, or known limit), the same commit updates that doc. Before calling a PR ready, read the README and CLAUDE.md files under the directories it touches, plus the root ones, and say in the PR body which were updated or confirmed.
+- **A CLAUDE.md is an index only.** It names what is where and points to where it's documented, and it holds the rules a session must follow. It carries no design, behavior, or edge-case detail, which belongs in the code, its tests, or a README that sessions read when they need it. Every session rereads every CLAUDE.md in its path after each compaction, so a CLAUDE.md that grows costs every session, every cycle. When a commit would add detail to one, put the detail in the README or the code and leave a pointer, and when a CLAUDE.md entry has grown into a paragraph, move the paragraph and keep the pointer.
 
 ## TDD discipline
 
