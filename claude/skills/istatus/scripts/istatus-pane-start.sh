@@ -51,7 +51,10 @@ all_starts() {
       ' - <(printf '%s\n' "$pids") || true
 }
 
-file_mtime() { stat -f %m "$1" 2>/dev/null || stat -c %Y "$1"; }
+# GNU stat first: it reads BSD's `-f %m` as --file-system and prints the file
+# system's details on stdout before it fails, whereas BSD stat rejects `-c`
+# with nothing on stdout.
+file_mtime() { stat -c %Y "$1" 2>/dev/null || stat -f %m "$1"; }
 
 case "${1:-}" in
   starts)

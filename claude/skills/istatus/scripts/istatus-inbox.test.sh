@@ -17,6 +17,7 @@ set -uo pipefail
 
 SCRIPT="$(cd "$(dirname "$0")" && pwd)/istatus-inbox.sh"
 DIR=""
+ORIG_PATH="$PATH"
 PASS=0
 FAIL=0
 
@@ -25,7 +26,11 @@ setup() {
   export CLAUDE_TMUX_ATTENTION_DIR="$DIR"
   unset ISTATUS_TMUX_PANES
 }
-teardown() { [[ -n "$DIR" && -d "$DIR" ]] && rm -rf "$DIR"; DIR=""; }
+teardown() {
+  PATH="$ORIG_PATH"
+  [[ -n "$DIR" && -d "$DIR" ]] && rm -rf "$DIR"
+  DIR=""
+}
 trap teardown EXIT
 
 # seed <session_id> <json> — write a session's status file.
@@ -327,6 +332,38 @@ occupy_at %164 sess-new $((NOW - 5))
 export ISTATUS_TMUX_PANES=$'%163\tproj\t1\t'"$((NOW - 10))"$'\n%164\tproj\t2\t'"$((NOW - 1000))"
 assert_eq "$(list_of '[.[].session_id]')" '["sess-new"]' \
   "list drops only the stale pointer when stale and fresh panes are both live"
+teardown
+
+# GNU stat reads -f as --file-system, so `stat -f %m FILE` prints the file
+# system's details on stdout, fails on the "%m" operand, and exits 1. A reader
+# that falls back to `stat -c %Y` after that gets the details and the mtime
+# together, the arithmetic fails, and no pointer ever looks stale.
+use_gnu_stat() {
+  local real
+  real="$(command -v stat)"
+  mkdir -p "$DIR/bin"
+  cat > "$DIR/bin/stat" <<EOF
+#!/bin/sh
+case "\$1" in
+  -f) printf '  File: "%s"\n    ID: 0 Namelen: 255 Type: ext2/ext3\n' "\$3"
+      echo "stat: cannot read file system information for '%m'" >&2
+      exit 1 ;;
+  -c) exec "$real" -f %m "\$3" ;;
+esac
+echo "stat: unrecognized option" >&2
+exit 1
+EOF
+  chmod +x "$DIR/bin/stat"
+  PATH="$DIR/bin:$ORIG_PATH"
+}
+
+setup
+use_gnu_stat
+seed sess-old '{"summary":"s","items":[]}'
+occupy_at %163 sess-old $((NOW - 1000))
+export ISTATUS_TMUX_PANES=$'%163\tproj\t1\t'"$((NOW - 10))"
+assert_eq "$(list_of '[.[].session_id]')" '[]' \
+  "list ignores a pointer older than its pane under GNU stat"
 teardown
 
 # ── every status file is malformed ───────────────────────────────────────────
