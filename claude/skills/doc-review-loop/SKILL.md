@@ -1,6 +1,6 @@
 ---
 name: doc-review-loop
-description: Adam's document-writing workflow — draft toward a canonical shareable copy (a Google Doc, or a Notion page for docs that accompany other Notion content), then run a review loop where Adam reviews in the canonical copy and Claude applies edits there. Use when Adam says "start a doc", "draft a doc for review", "set up the doc review loop", "new doc for the writing log", or is writing a shareable document (design doc, proposal, review, enablement note, position paper) that will live in Google Docs or Notion. Also handles the iterative review phase: "here are my comments", "update the doc", "make these changes" on a doc already in the loop.
+description: Adam's document-writing workflow — draft toward a canonical shareable copy (a Google Doc, or a Notion page for docs that accompany other Notion content), then run a review loop where Adam reviews in the canonical copy and Claude applies edits there. Use when Adam says "start a doc", "draft a doc for review", "set up the doc review loop", "new doc for the writing log", or is writing a shareable document (design doc, proposal, review, enablement note, position paper) that will live in Google Docs or Notion. Also handles the iterative review phase: "here are my comments", "update the doc", "make these changes" on a doc already in the loop. Also covers a set of documents that share facts (counts, figures, names, dates, what is fixed and what is deferred) and go through several revisions: use the facts-sheet method under "Document sets".
 ---
 
 # Doc Review Loop
@@ -144,6 +144,15 @@ Ask (or infer) which kind of doc this is:
 **Notion-Doc-canonical** is a disposition kind in name only, carried for symmetry with the Writing Log / Type framing — there's no MD file in the Notion track to apply it to. If a Notion-canonical doc happens to have been drafted at some path first (e.g. because the loop started before the target was chosen), delete that stray draft once the Notion page is the working surface; don't keep both.
 
 If unsure, ask which before deleting anything.
+
+## Document sets
+
+When a project delivers several documents built from the same facts, and they go through more than one revision, "consistent" has to be checkable, not a reading exercise. Add this to the loop for each document in the set:
+
+1. **Write a facts sheet before touching any document.** One Markdown file states each shared fact once, in the exact wording the documents should use: counts, figures with their source reports, names, dates, versions, what is fixed and what is deferred, and the delivered document names. Add wording rules: how to phrase a confidence figure, a retired name never to use, and a softened claim with its exact replacement sentence.
+2. **Every writer works against the sheet.** A figure not on the sheet is taken from its named source and added to the sheet first, with the coordinator told. When a fact changes mid-pass, the coordinator corrects the sheet and tells each writer which of their documents to check.
+3. **Write a cross-check script over all the source files.** A short list of `grep -n -i -E` searches, one per fact, each looking for that fact's stale or wrong forms: old counts, superseded figures, the retired name, the flat version of a softened claim, and banned wording. Each check prints labeled matches, and a clean run prints only the labels. Rewrite the searches for each project from its own sheet; the script is throwaway, the pattern is what carries over. Run it after every round of edits until it is clean.
+4. **Fix at the source, rebuild, and re-run.** Don't patch the built output. A finding sends the writer back to the source Markdown and the sheet.
 
 ## Writing Log
 
