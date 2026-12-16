@@ -190,6 +190,42 @@ pointer_at %1 $((NOW - 1000))
 assert_eq "$(stale_rc %1)" "rc=0" "stale judges a pointer against the start time ps reports"
 teardown
 
+# ── stale on a host with GNU stat ────────────────────────────────────────────
+# GNU stat reads -f as --file-system, so `stat -f %m FILE` prints the file
+# system's details on stdout, fails on the "%m" operand, and exits 1. A caller
+# that falls back to `stat -c %Y` after that gets the details and the mtime
+# together, the arithmetic fails, and no pointer ever looks stale.
+use_gnu_stat() {
+  local real
+  real="$(command -v stat)"
+  cat > "$DIR/bin/stat" <<EOF
+#!/bin/sh
+case "\$1" in
+  -f) printf '  File: "%s"\n    ID: 0 Namelen: 255 Type: ext2/ext3\n' "\$3"
+      echo "stat: cannot read file system information for '%m'" >&2
+      exit 1 ;;
+  -c) exec "$real" -f %m "\$3" ;;
+esac
+echo "stat: unrecognized option" >&2
+exit 1
+EOF
+  chmod +x "$DIR/bin/stat"
+}
+
+setup
+use_gnu_stat
+export ISTATUS_TMUX_PANES=$'%1\tproj\t1\t'"$((NOW - 10))"
+pointer_at %1 $((NOW - 1000))
+assert_eq "$(stale_rc %1)" "rc=0" "stale exits 0 for a pointer older than its pane under GNU stat"
+teardown
+
+setup
+use_gnu_stat
+export ISTATUS_TMUX_PANES=$'%1\tproj\t1\t'"$((NOW - 1000))"
+pointer_at %1 $((NOW - 10))
+assert_eq "$(stale_rc %1)" "rc=1" "stale exits 1 for a pointer written after its pane started under GNU stat"
+teardown
+
 # ── the real ps ──────────────────────────────────────────────────────────────
 # Only tmux is stubbed, so this runs the script's own ps call against a live
 # process. A pid that has gone is left out.
