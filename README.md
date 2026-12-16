@@ -90,6 +90,11 @@ reports its status through the istatus skill (`Ctrl-b A A` for the popup,
 - .git-together
 - .git-author-template
 
+## Linux instances
+
+`furthest-light/` sets up a Linux (Ubuntu, arm64) instance to run Claude Code
+sessions with this repo's Claude config; see `furthest-light/README.md`.
+
 ## Notes
 
 To update iTerm preferences:
