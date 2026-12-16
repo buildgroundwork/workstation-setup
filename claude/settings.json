@@ -6,7 +6,6 @@
       "Bash(head *)",
       "Bash(tail *)",
       "Bash(grep *)",
-      "Bash(awk *)",
       "Bash(echo *)",
       "Bash(printf *)",
       "Bash(jq *)",
@@ -68,7 +67,8 @@
       "WebFetch(domain:cncf.io)"
     ],
     "ask": [
-      "Bash(rm *)"
+      "Bash(rm *)",
+      "Bash(tmux run-shell *)"
     ]
   },
   "model": "opus[1m]",
