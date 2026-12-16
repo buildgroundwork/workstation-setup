@@ -116,6 +116,11 @@ that file add to the ones in `settings.json`.
 - the iTerm2 profile
 - logrotate configurations from `logrotate.d`
 
+## Linux instances
+
+`furthest-light/` sets up a Linux (Ubuntu, arm64) instance to run Claude Code
+sessions with this repo's Claude config; see `furthest-light/README.md`.
+
 ## Notes
 
 To update iTerm preferences:
