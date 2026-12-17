@@ -3,7 +3,6 @@ tap "elastic/tap"
 
 cask "font-monaspace"
 cask "iterm2"
-cask "postman"
 cask "ccmenu"
 
 brew "awscli"
