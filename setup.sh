@@ -53,18 +53,6 @@ git pull
 git submodule update --init
 popd
 
-# rails
-if [ ! -d ~/.rails ]; then
-    git clone https://github.com/buildgroundwork/rails-config.git ~/.rails
-
-else
-  pushd ~/.rails
-    git checkout master
-    git fetch
-    git merge --ff-only origin/master
-  popd
-fi
-
 # tmux
 export TMUX_PLUGIN_MANAGER_PATH=~/.tmux/plugins/
 ln -sf $DIR/tmux.conf ~/.tmux.conf
@@ -103,7 +91,6 @@ mkdir -p ~/.local/bin
 for f in $DIR/claude/skills/istatus/scripts/istatus.sh $DIR/claude/skills/hub/scripts/{isend,iflag,ilist}.sh; do
   ln -sf "$f" ~/.local/bin/$(basename "$f" .sh)
 done
-ln -sf ~/.rails/railsrc ~/.railsrc
 mkdir -p ~/.config/bat
 ln -sf $DIR/batconfig ~/.config/bat/config
 ln -sf $DIR/authorized_keys ~/.ssh/authorized_keys

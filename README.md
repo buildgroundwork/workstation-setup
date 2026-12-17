@@ -93,7 +93,6 @@ and logrotate services.
 - oh-my-zsh
 - zsh-syntax-highlighting
 - vim config (`buildgroundwork/vim-config`, into `~/.vim`)
-- Rails config (`buildgroundwork/rails-config`, into `~/.rails`)
 - tpm, the tmux plugin manager
 
 ### Config files
@@ -103,7 +102,6 @@ and logrotate services.
 - .gitconfig (copied, not linked)
 - .gitignore_global
 - .tmux.conf
-- .railsrc (from the Rails config)
 - the bat config
 - `~/.config/tmuxinator`
 - the iTerm2 profile
