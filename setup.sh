@@ -145,8 +145,5 @@ INTER_SESSION_VENV=~/.claude/data/inter-session/venv
 "$INTER_SESSION_VENV/bin/python" "$INTER_SESSION_DIR/skills/inter-session/bin/auto_start.py" --on
 # Its options live in claude/settings.json under pluginConfigs.
 
-# ccmenu
-# defaults import net.sourceforge.cruisecontrol.CCMenu ccmenu.plist
-
 # logrotate
 ln -sf $DIR/logrotate.d/*.conf $HOMEBREW_DIR/etc/logrotate.d/

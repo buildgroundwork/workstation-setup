@@ -97,11 +97,6 @@ To update iTerm preferences:
 $ defaults export -app iTerm - > iterm/profile.plist
 ```
 
-To update CCMenu preferences:
-```sh
-$ defaults export -app CCMenu - > ccmenu.plist
-```
-
 ## M1 architecture notes
 
 The `git-together` formula has not been updated for the M1 chip, and will not install properly.  To run `git author` on an M1 machine, remove (or comment out) `git-together` from the Brewfile and build/install `git-together` from [source](https://github.com/kejadlen/git-together).
