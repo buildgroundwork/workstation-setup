@@ -1,7 +1,6 @@
 tap "pivotal/tap"
 tap "elastic/tap"
 
-cask "ngrok"
 cask "font-monaspace"
 cask "iterm2"
 cask "postman"
