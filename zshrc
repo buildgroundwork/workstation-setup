@@ -144,7 +144,7 @@ test -e "${HOME}/.zshrc.local" && source "${HOME}/.zshrc.local"
 unset -v GEM_HOME
 
 
-export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
+export PATH="/opt/homebrew/opt/postgresql/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # mise activation must come LAST so its shims win PATH precedence (PATH
