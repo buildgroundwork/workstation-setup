@@ -1,6 +1,6 @@
 ---
 name: pr-ownership
-description: How a pair (or any session pair-programming with another) scopes, owns, and sequences pull requests when review latency is the binding constraint — end-to-end ownership of a PR, stacking a second PR on an in-flight first one, and when to stop and report being blocked rather than invent more work. Applies to /pivotal's Navigator/Driver pairs but is independent of pairing mechanics. Use when a pair is deciding whether to open a new PR, whether to stack on an existing one, who owns responding to review feedback, or whether it's actually blocked. Triggers: "should we open a new PR", "can we stack this", "who owns responding to this review", "are we blocked on PRs".
+description: How a pair (or any session pair-programming with another) scopes, owns, and sequences pull requests (or GitLab merge requests) when review latency is the binding constraint — end-to-end ownership of a PR, stacking a second PR on an in-flight first one, and when to stop and report being blocked rather than invent more work. Applies to /pivotal's Navigator/Driver pairs but is independent of pairing mechanics. Use when a pair is deciding whether to open a new PR, whether to stack on an existing one, who owns responding to review feedback, or whether it's actually blocked. Triggers: "should we open a new PR", "should we open a new MR", "can we stack this", "can we stack this MR", "who owns responding to this review", "who owns responding to review on this MR", "are we blocked on PRs", "are we blocked on MRs".
 ---
 
 ## Why this is a separate skill from `/pivotal`
@@ -11,6 +11,17 @@ orthogonal: how work gets packaged into PRs and sequenced against review latency
 would apply the same way to a two-session pair or a different role arrangement, so it
 stays separate rather than folded into `/pivotal`. Cross-reference `/pivotal` for the
 collaboration mechanics; this skill doesn't restate them.
+
+## PRs and MRs
+
+"PR" here means a GitHub pull request or a GitLab merge request. The policy is the
+same on both hosts. The mechanisms in "When is a PR ready to merge" are written for
+GitHub; `gitlab.md` beside this file gives the GitLab counterpart of each. When
+`origin` is a GitLab host, Read `gitlab.md` before applying the readiness conditions.
+Read the host from `git remote get-url origin`. A self-managed GitLab host often has
+no "gitlab" in its name, so when the host isn't github.com, run `glab auth status
+--hostname <host>` for it. If the host is neither GitHub nor a GitLab host that `glab`
+knows, stop and ask the human.
 
 ## The problem this solves
 
@@ -130,8 +141,10 @@ available — not a vague "waiting on review," and not silence.
 ## When is a PR ready to merge
 
 **Six** conditions, all required. Conditions 1, 2 and 4 are the team's own standard,
-stricter than the repo enforces. Condition 3 is the repo's. Condition 6 is GitHub's.
-Keep the three sources distinct: the ruleset is not yours to relax — and note that
+stricter than the repo enforces. Condition 3 is the repo's. Condition 6 is the host's
+where the host is configured to enforce it (GitHub's required approvals, a GitLab
+required-approvals rule) and the team's otherwise.
+Keep those sources distinct: the ruleset is not yours to relax — and note that
 conditions 1 and 2 (an automated PR review AND a local review, each bound to the
 CURRENT head commit) are ALSO not relaxable, by explicit standing rule. A PR does not
 merge without both, on the head. This is the one place the "your own standards are
@@ -145,18 +158,19 @@ not acceptable" is the rule, stated by the human and binding.
 1. The SHA reviewed by the project's automated PR review (e.g. `/code-review` on the
    PR, or whatever review bot the repo uses) equals the current head. The managed
    review may skip drafts, so after marking the PR ready the owner may need to request
-   it with an exact `@claude review` comment.
+   it with an exact `@claude review` comment (GitHub only; see `gitlab.md`).
 2. A **local review** (e.g. `/code-review` run against the working tree at the PR's
    current head) has been run and its findings driven to zero, each fixed or rejected
    with a reason (no unresolved findings). It runs on the draft PR with `--comment`,
-   so every finding is a thread and each rejection's reason is a reply on it. Order:
+   so every finding is a thread and each rejection's reason is a reply on it (on
+   GitLab, `--comment` posts one plain note; `gitlab.md` says what to do instead). Order:
    open the draft, review to zero (each fix round is folded and pushed to the draft,
    then reviewed again), mark ready, then the CI review runs on that same head. A
    finding that returns after a rejection is answered by its earlier reply, unless it
    comes back at a higher severity, which gets a fresh look. A later
    head change (a fix for a CI finding, a rebase) returns the PR to draft
-   (`gh pr ready --undo`) and reruns the local review before it is marked ready
-   again. This is specifically
+   (`gh pr ready --undo`; `gitlab.md` has the GitLab command) and reruns the local
+   review before it is marked ready again. This is specifically
    the LOCAL review, NOT any CI review check-run. The
    CI check-run is a separate thing that gates only if the ruleset requires it (see
    condition 3) and commonly returns a `requires_human_approval` routing object that
@@ -165,7 +179,7 @@ not acceptable" is the rule, stated by the human and binding.
    and caught what the PR-level review structurally doesn't. A green (or routing) CI
    check is not that review. Run it locally, on the head, and address the findings.
 3. **The required status checks are passing — read the ruleset to learn which those
-   are.** Don't infer it:
+   are.** Don't infer it. On GitHub, read it with:
 
        gh api repos/<org>/<repo>/rules/branches/main --jq \
          '[.[] | select(.type=="required_status_checks")
@@ -178,9 +192,10 @@ not acceptable" is the rule, stated by the human and binding.
    missing a required member; set-equality against `main` is over-strict and blocks on
    checks with no authority. One API call settles it, and hardcoded expectations go
    stale — this repo's check count changed twice in a single day when a new scanner
-   was added.
+   was added. On GitLab, read the "Pipelines must succeed" setting and the MR's head
+   pipeline job by job; see `gitlab.md`.
 
-   Two further traps on this surface:
+   Two further traps on this surface (GitHub only):
    - `/status` and `/check-runs` can be **disjoint**. On the repo above, the build
      appeared only in `/status` while twelve security and review runs appeared only in
      `/check-runs`, zero overlap. Scoring one is not scoring CI.
@@ -194,26 +209,31 @@ not acceptable" is the rule, stated by the human and binding.
    (root comment ids minus replied-to ids), never by a raw count. A count match can
    hide an unanswered finding when two replies land on one comment and none on
    another. **Count the population unfiltered first**: a filtered zero cannot
-   distinguish "nothing matched" from "no surface exists to match against."
+   distinguish "nothing matched" from "no surface exists to match against." On GitLab,
+   `gitlab.md` gives the equivalent.
 5. `main` is an ancestor of the PR's head (`git merge-base --is-ancestor origin/main
    <head>`), so merging stays a fast-forward or clean rebase and history stays
    linear. GitHub's `mergeable: true` does NOT establish this — `mergeable` only means
    "no textual conflicts"; `mergeStateStatus` (`mergeable_state`) can independently
    report `BLOCKED` (branch protection refusing) even while `mergeable` is true. Don't
-   infer `mergeStateStatus` from `mergeable` — check it directly.
-6. **One approving review on the current head.** This is a native GitHub requirement
-   (`required_approving_review_count`), not a team convention, and a gate that omits
-   it reports PRs as "ready to merge" that GitHub will refuse. **A bot approval
-   satisfies it** — an auto-approving review bot counts, and a doc-only PR can close
-   this condition with no human involved at all. Read `reviewDecision`; don't predict
-   which you'll get from what other PRs received, since the tier is decided per-PR.
+   infer `mergeStateStatus` from `mergeable` — check it directly. (GitLab's
+   `detailed_merge_status` plays that role; see `gitlab.md`.)
+6. **One approving review on the current head.** On GitHub this is a native
+   requirement (`required_approving_review_count`), not a team convention, and a gate
+   that omits it reports PRs as "ready to merge" that GitHub will refuse. GitLab's
+   approval rules depend on tier and settings; see `gitlab.md`. **On GitHub, a bot
+   approval satisfies it** — an auto-approving review bot counts, and a doc-only PR can
+   close this condition with no human involved at all. Read `reviewDecision`; don't
+   predict which you'll get from what other PRs received, since the tier is decided
+   per-PR.
 
 **Two ruleset flags that change how you sequence work.** Read them once and remember
 them: `dismiss_stale_reviews_on_push` and `require_last_push_approval`. With these on,
 **any push destroys an existing approval — including a pure-replay rebase that a
 patch-id proves changed nothing.** GitHub does not consult patch-ids. So once a PR
 holds an approval, a rebase you could have skipped costs a re-approval; if a PR is
-approved and behind, ask before rebasing.
+approved and behind, ask before rebasing. On GitLab, treat that as the conservative
+default; `gitlab.md` names the GitLab settings and says what is and isn't verified.
 
 **Any change to what commit the head points to invalidates conditions 1 and 2.**
 This includes rewrites (amend, rebase, squash, force-push) and simply appending a new
@@ -230,6 +250,6 @@ that is the gate working correctly, not a problem to route around.
 
 **Process-verification is not review.** Verifying a PR's machinery — SHA bindings
 match, findings are threaded and answered, a verdict exists — is a claim about
-process, not about the change. The five-condition gate is necessary but not
+process, not about the change. The six-condition gate is necessary but not
 sufficient; it does not substitute for someone having actually read the diff for
 pattern compliance and correctness.
