@@ -86,7 +86,6 @@ ln -sf $DIR/zshrc ~/.zshrc
 ln -sf $DIR/gemrc ~/.gemrc
 rm -f ~/.gitconfig
 cp -f $DIR/gitconfig ~/.gitconfig
-ln -sf $DIR/.git-together ~/.git-together
 ln -sf $DIR/.gitignore_global ~/.gitignore_global
 ln -sf $DIR/vimrc.local ~/.vimrc.local
 mkdir -p ~/.claude
@@ -115,10 +114,6 @@ ln -sf $DIR/tmuxinator ~/.config
 for f in $DIR/iterm/*.sh; do
   [ -x "$f" ] && "$f"
 done
-
-# git-together
-touch ~/.git-author-template
-git config --global commit.template ~/.git-author-template
 
 # restore git author
 git config --global user.name "$GIT_USER_NAME"

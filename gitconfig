@@ -53,9 +53,7 @@
 [remote "origin"]
   prune = true
 [include]
-  path = ~/.git-together
-[include]
-  # Machine-local settings (commit signing, author template). Not committed —
+  # Machine-local settings (commit signing). Not committed —
   # signing key path is per-machine; set up by hand on each machine.
   path = ~/.gitconfig.local
 [pull]

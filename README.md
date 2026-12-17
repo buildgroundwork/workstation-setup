@@ -101,9 +101,7 @@ and logrotate services.
 - .gemrc
 - .vimrc.local
 - .gitconfig (copied, not linked)
-- .git-together
 - .gitignore_global
-- .git-author-template
 - .tmux.conf
 - .railsrc (from the Rails config)
 - the bat config
@@ -111,11 +109,6 @@ and logrotate services.
 - the iTerm2 profile
 - `~/.ssh/authorized_keys`
 - logrotate configurations from `logrotate.d`
-
-### Not installed
-`setup.sh` links the `.git-together` configuration and creates the
-`.git-author-template` file, but nothing installs `git-together` or `git-author`.
-Install `git-together` from [source](https://github.com/kejadlen/git-together).
 
 ## Notes
 

@@ -131,8 +131,6 @@ source $ZSH/oh-my-zsh.sh
 export EDITOR='vim'
 export BUNDLER_EDITOR='vim'
 
-export GIT_TOGETHER_NO_SIGNOFF=1
-
 # Use openssl from homebrew when building ruby
 export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl)"
 
