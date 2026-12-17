@@ -88,14 +88,10 @@ zstyle :prompt:pure:git:stash show yes
 # Add wisely, as too many plugins slow down shell startup.
 plugins=(
     brew
-    bundler
     colored-man-pages
     fzf
-    gem
     git
     macos
-    rake
-    ruby
     yarn
     zsh-syntax-highlighting
 )
@@ -129,10 +125,6 @@ source $ZSH/oh-my-zsh.sh
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
 export EDITOR='vim'
-export BUNDLER_EDITOR='vim'
-
-# Use openssl from homebrew when building ruby
-export RUBY_CONFIGURE_OPTS="--with-openssl-dir=$(brew --prefix openssl)"
 
 test -e "${HOME}/.zshrc.local" && source "${HOME}/.zshrc.local"
 
@@ -146,5 +138,5 @@ export PATH="/opt/homebrew/opt/postgresql/bin:$PATH"
 export PATH="$HOME/.local/bin:$PATH"
 
 # mise activation must come LAST so its shims win PATH precedence (PATH
-# prepends above would otherwise shadow mise's per-directory ruby/node).
+# prepends above would otherwise shadow mise's per-directory runtimes).
 eval "$(mise activate zsh)"

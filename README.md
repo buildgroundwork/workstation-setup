@@ -59,7 +59,8 @@ and logrotate services.
 - ripgrep
   Fast text search replacement for ack and ag.
 - mise
-  Ruby and Node version management.
+  Version manager for Node and, when a project needs them, other runtimes
+  such as Ruby.
 - yarn
 - git
 - wget
@@ -77,11 +78,10 @@ and logrotate services.
 - the `pivotal/tap` and `elastic/tap` taps
 
 ### Via mise
-- ruby 3.4
 - node (LTS)
-- bundler (gem install)
-- gem-ctags (via `default-gems`)
 - claude-powerline (npm install)
+
+`setup.sh` does not install Ruby. Install it with mise when a project needs it.
 
 ### Claude Code
 - `claude/CLAUDE.md`, `claude/settings.json`, `claude/skills` and
@@ -97,7 +97,6 @@ and logrotate services.
 
 ### Config files
 - .zshrc
-- .gemrc
 - .vimrc.local
 - .gitconfig (copied, not linked)
 - .gitignore_global

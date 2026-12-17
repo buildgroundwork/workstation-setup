@@ -30,11 +30,9 @@ fi
 ln -sf $DIR/update.sh $HOMEBREW_DIR/bin/workstation-update
 ln -sf $DIR/tmuxinator/mux $HOMEBREW_DIR/bin/mux
 
-# ruby and node, via mise. default-gems is read by mise's ruby installs.
-ln -sf $DIR/default-gems ~/.default-gems
-mise use --global ruby@3.4 node@lts
+# node, via mise
+mise use --global node@lts
 eval "$(mise activate bash --shims)"
-gem install bundler
 
 # Claude Code status line (installed rather than run through npx, which
 # starts a fresh node process on every status line render)
@@ -71,7 +69,6 @@ GIT_USER_NAME=$(git config --get --global user.name)
 
 # dotfiles
 ln -sf $DIR/zshrc ~/.zshrc
-ln -sf $DIR/gemrc ~/.gemrc
 rm -f ~/.gitconfig
 cp -f $DIR/gitconfig ~/.gitconfig
 ln -sf $DIR/.gitignore_global ~/.gitignore_global
