@@ -50,7 +50,7 @@ main() {
     root=$(awk -F': ' '/^root:/{print $2; exit}' "$yml")
     [[ -z "$name" || -z "$root" ]] && continue
 
-    # ngrok and similar utility projects have no claude window to check.
+    # Utility projects have no claude window to check.
     # Window entries are YAML list items ("  - claude: ..."), not bare keys.
     grep -qE '^\s*-?\s*claude:' "$yml" 2>/dev/null || continue
 
