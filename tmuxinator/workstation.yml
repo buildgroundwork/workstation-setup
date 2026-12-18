@@ -12,4 +12,4 @@ windows:
   - shell:
   - shell:
   - shell:
-  - claude: INTER_SESSION_NAME=workstation claude --continue
+  - claude: INTER_SESSION_NAME=workstation claude --continue --settings ~/.claude/settings.local.json

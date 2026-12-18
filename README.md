@@ -89,9 +89,12 @@ Settings that belong to one machine stay out of the repository. Claude Code does
 not document a user-level `settings.local.json`, and it reads `autoMode` only
 from user settings, managed settings, or `--settings`. Put machine-specific
 entries, such as `autoMode.environment` lines naming a local path, in
-`~/.claude/settings.local.json` (untracked, and ignored by `.gitignore_global`)
-and start Claude Code with `claude --settings ~/.claude/settings.local.json`.
-Arrays from that file add to the ones in `settings.json`.
+`~/.claude/settings.local.json` (untracked, and ignored by `.gitignore_global`).
+`setup.sh` creates it empty if it is missing, because Claude Code exits when a
+`--settings` file does not exist. The `claude` windows in `tmuxinator/` start
+Claude Code with `--settings ~/.claude/settings.local.json`, so add that flag to
+each project's `claude` window and to any other way you launch it. Arrays from
+that file add to the ones in `settings.json`.
 
 ### Directly downloaded
 - oh-my-zsh

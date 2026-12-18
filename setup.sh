@@ -80,9 +80,12 @@ ln -sf $DIR/claude/CLAUDE.md ~/.claude/CLAUDE.md
 ln -sfn $DIR/claude/skills ~/.claude/skills
 # Personal hooks (e.g. the sed/cat/head/tail-viewer block), same pattern as skills.
 ln -sfn $DIR/claude/hooks ~/.claude/hooks
-# settings.json is shared config; the secret-bearing env stays in the
-# untracked settings.local.json alongside it.
+# settings.json is shared config. Settings for one machine (secret-bearing env,
+# local autoMode entries) go in the untracked settings.local.json beside it, which
+# the tmuxinator claude windows load with --settings. Claude Code exits when a
+# --settings file is missing, so every machine gets at least an empty one.
 ln -sf $DIR/claude/settings.json ~/.claude/settings.json
+[ -f ~/.claude/settings.local.json ] || echo '{}' > ~/.claude/settings.local.json
 # Commands the skills tell every session to run (istatus decide, isend, ...)
 mkdir -p ~/.local/bin
 for f in $DIR/claude/skills/istatus/scripts/istatus.sh $DIR/claude/skills/hub/scripts/{isend,iflag,ilist}.sh; do
