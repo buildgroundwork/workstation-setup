@@ -64,8 +64,8 @@ fi
 mkdir -p ~/workspace
 
 # preserve git author
-GIT_USER_EMAIL=$(git config --get --global user.email)
-GIT_USER_NAME=$(git config --get --global user.name)
+GIT_USER_EMAIL=$(git config --get --global user.email || true)
+GIT_USER_NAME=$(git config --get --global user.name || true)
 
 # dotfiles
 ln -sf $DIR/zshrc ~/.zshrc
@@ -100,9 +100,20 @@ for f in $DIR/iterm/*.sh; do
   [ -x "$f" ] && "$f"
 done
 
-# restore git author
-git config --global user.name "$GIT_USER_NAME"
-git config --global user.email $GIT_USER_EMAIL
+# restore git author; a machine with none yet is asked for one when a person
+# is running this, and otherwise warned, so setup never stops over it
+if [ -z "$GIT_USER_NAME" ] && [ -t 0 ]; then
+  read -r -p "Git author name: " GIT_USER_NAME
+fi
+if [ -z "$GIT_USER_EMAIL" ] && [ -t 0 ]; then
+  read -r -p "Git author email: " GIT_USER_EMAIL
+fi
+if [ -n "$GIT_USER_NAME" ] && [ -n "$GIT_USER_EMAIL" ]; then
+  git config --global user.name "$GIT_USER_NAME"
+  git config --global user.email "$GIT_USER_EMAIL"
+else
+  echo "WARNING: no global git author set; run git config --global user.name and user.email" >&2
+fi
 
 # GitHub credentials (the copied gitconfig has no credential helper)
 gh auth status &>/dev/null && gh auth setup-git

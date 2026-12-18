@@ -24,6 +24,9 @@ $ git clone git@github.com:buildgroundwork/workstation-setup.git ~/.workstation
 $ cd ~/.workstation
 $ ./setup.sh
 ```
+`setup.sh` keeps the machine's global git name and email. On a machine with
+none, it asks for them when run from a terminal; otherwise it warns and
+continues, and you set them with `git config --global`.
 
 ### Set up logrotation
 - Copy the example configuration from the logrotate.d directory
