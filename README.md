@@ -40,10 +40,6 @@ reports its status through the istatus skill (`Ctrl-b A A` for the popup,
 `Ctrl-b A S` for the floating status pane; see `tmux.conf`). This needs tmux
 3.8 or later.
 
-### Set up authorized keys
-- Add keys for machines you would like SSH access into to the `authorized_keys` file.
-- `setup.sh` links that file over `~/.ssh/authorized_keys`, so the file must list every key you want to keep.
-
 ## What's included?
 ### Via homebrew
 The `Brewfile` installs these; `setup.sh` then restarts the PostgreSQL, Redis,
@@ -104,7 +100,6 @@ and logrotate services.
 - the bat config
 - `~/.config/tmuxinator`
 - the iTerm2 profile
-- `~/.ssh/authorized_keys`
 - logrotate configurations from `logrotate.d`
 
 ## Notes

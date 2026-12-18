@@ -90,8 +90,6 @@ for f in $DIR/claude/skills/istatus/scripts/istatus.sh $DIR/claude/skills/hub/sc
 done
 mkdir -p ~/.config/bat
 ln -sf $DIR/batconfig ~/.config/bat/config
-ln -sf $DIR/authorized_keys ~/.ssh/authorized_keys
-chmod 600 ~/.ssh/authorized_keys
 ln -sf $DIR/tmuxinator ~/.config
 
 # iTerm2 preferences
