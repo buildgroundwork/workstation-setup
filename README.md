@@ -85,6 +85,14 @@ and logrotate services.
 - `istatus`, `isend`, `iflag`, and `ilist` are linked into `~/.local/bin`
 - the inter-session plugin, used by the hub and istatus skills
 
+Settings that belong to one machine stay out of the repository. Claude Code has
+no user-level `settings.local.json`, and it reads `autoMode` only from user
+settings, managed settings, or `--settings`. Put machine-specific entries, such
+as `autoMode.environment` lines naming a local path, in
+`~/.claude/settings.machine.json` and start Claude Code with
+`claude --settings ~/.claude/settings.machine.json`. Arrays from that file add
+to the ones in `settings.json`.
+
 ### Directly downloaded
 - oh-my-zsh
 - zsh-syntax-highlighting
