@@ -78,7 +78,7 @@ and logrotate services.
 
 ### Via mise
 - node (LTS)
-- claude-powerline (npm install)
+- claude-powerline (its own tool, so it works under any project's Node pin)
 
 `setup.sh` does not install Ruby. Install it with mise when a project needs it.
 

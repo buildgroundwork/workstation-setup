@@ -35,8 +35,10 @@ mise use --global node@lts
 eval "$(mise activate bash --shims)"
 
 # Claude Code status line (installed rather than run through npx, which
-# starts a fresh node process on every status line render)
-npm install --global @owloops/claude-powerline
+# starts a fresh node process on every status line render). It is its own mise
+# tool, not a global npm package: a global package lives in one Node version,
+# and the mise shim fails in any project whose mise.toml pins another.
+mise use --global npm:@owloops/claude-powerline
 
 # vim
 if [ ! -d ~/.vim ]; then
