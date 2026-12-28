@@ -1,5 +1,6 @@
 Brewfile.lock.json
 .pair-sessions.local.md
 claude/skills/synced/
+claude/skills/.trash/
 __pycache__/
 *.pyc
