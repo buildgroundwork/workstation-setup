@@ -30,6 +30,10 @@ fi
 ln -sf $DIR/update.sh $HOMEBREW_DIR/bin/workstation-update
 ln -sf $DIR/tmuxinator/mux $HOMEBREW_DIR/bin/mux
 
+# mise is the standalone copy ode-laptop installs, not Homebrew's, so
+# brew bundle never updates it
+mise self-update -y --no-plugins || echo "WARNING: mise self-update failed" >&2
+
 # node, via mise
 mise use --global node@lts
 eval "$(mise activate bash --shims)"

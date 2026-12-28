@@ -57,9 +57,6 @@ and logrotate services.
 - Redis
 - ripgrep
   Fast text search replacement for ack and ag.
-- mise
-  Version manager for Node and, when a project needs them, other runtimes
-  such as Ruby.
 - yarn
 - git
 - wget
@@ -77,6 +74,10 @@ and logrotate services.
 - the `pivotal/tap` and `elastic/tap` taps
 
 ### Via mise
+mise is the version manager for Node and, when a project needs them, other
+runtimes such as Ruby. It is the standalone copy `ode-laptop` installs in
+`~/.local/bin`, not Homebrew's, so `setup.sh` updates it with
+`mise self-update`.
 - node (LTS)
 - claude-powerline (its own tool, so it works under any project's Node pin)
 
