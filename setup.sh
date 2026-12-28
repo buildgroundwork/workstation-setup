@@ -148,3 +148,8 @@ INTER_SESSION_VENV=~/.claude/data/inter-session/venv
 
 # logrotate
 ln -sf $DIR/logrotate.d/*.conf $HOMEBREW_DIR/etc/logrotate.d/
+
+# Report only: ode-laptop setup would add Volta and a second mise
+if command -v ode-laptop >/dev/null; then
+  ode-laptop doctor
+fi
