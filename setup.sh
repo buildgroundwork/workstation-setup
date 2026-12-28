@@ -119,6 +119,7 @@ fi
 
 # GitHub credentials (the copied gitconfig has no credential helper)
 gh auth status &>/dev/null && gh auth setup-git
+gh extension upgrade --all
 
 # Claude Code plugins that the tmux setup depends on (istatus and hub use
 # the inter-session message bus)
